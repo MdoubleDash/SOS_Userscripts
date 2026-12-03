@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name Hide Homepage Widgets
 // @namespace https://github.com/MdoubleDash
-// @version 2.5
+// @version 2.6
 // @description Removes the new widgets on Stack Overflow's homepage
 // @author MDoubleDash (@M--), @canon
 // @contributor PurpleMagick (@VLAZ), tentonaxe (@KevinB)
@@ -20,11 +20,15 @@
   const blogWidget = document.querySelector('.s-sidebarwidget:has(a[href^="https://stackoverflow.blog/"]');
   const welcomeMessage = document.querySelector('.d-flex.g8');
   const postsMessage = document.querySelector('.d-flex.fd-column.mb16');
-  const dotsButton = document.querySelector('.dots.ta-center.mt8.d-none'); // 3-dots showing up in narrower browser windows, e.g. mobile
+  const dotsButton = document.querySelector('.dots.ta-center.mt8.d-none'); // 3dots showing up in narrower browser window, e.g. mobile
 
   // get the items in the widgets container
   const widgetsContainerItems = widgetsContainer.querySelectorAll(".s-card.grid--item");
   const tagWidget = widgetsContainerItems[2];
+
+  // getting rid of AI Assist
+  const AIassistTextBox = document.querySelector('.wmx7.w100.bg-white.mb24');
+  AIassistTextBox?.remove();
 
   // add a CSS class to hide all widgets inside widgetsContainer except for the "Watched tags" widget
   const style = document.createElement('style');
